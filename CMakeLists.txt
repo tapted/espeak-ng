@@ -1,3 +1,8 @@
+if(ESP_PLATFORM)
+  include("${CMAKE_CURRENT_LIST_DIR}/esp_idf/component.cmake")
+  return()
+endif()
+
 cmake_minimum_required(VERSION 3.8...3.10)
 
 project(espeak-ng

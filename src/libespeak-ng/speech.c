@@ -257,7 +257,20 @@ static int check_data_path(const char *path, int allow_directory)
 		return 0;
 
 	snprintf(path_home, sizeof(path_home), "%s", path);
+#ifdef ESP_PLATFORM
+	if (GetFileLength(path_home) == -EISDIR)
+		return 1;
+	// ESP-IDF SPIFFS is flat and has no real directory entries; probe phontab instead.
+	char probe[sizeof(path_home) + 16];
+	snprintf(probe, sizeof(probe), "%s/phontab", path_home);
+	FILE *fp = fopen(probe, "rb");
+	if (!fp)
+		return 0;
+	fclose(fp);
+	return 1;
+#else
 	return GetFileLength(path_home) == -EISDIR;
+#endif
 }
 
 #pragma GCC visibility push(default)

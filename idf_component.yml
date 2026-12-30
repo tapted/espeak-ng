@@ -1,0 +1,5 @@
+version: "1.53.0"
+description: "eSpeak NG G2P-only ESP-IDF component (phonemizer + precompiled EN data)"
+url: "https://github.com/tapted/espeak-ng"
+dependencies:
+  idf: ">=5.5.0"
